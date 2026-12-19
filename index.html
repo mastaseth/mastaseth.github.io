@@ -31,16 +31,25 @@ h1{font-size:clamp(38px,8.4vw,160px)}
 .intro{padding:clamp(70px,10vw,170px) var(--pad) clamp(50px,6vw,100px);max-width:1500px}
 .intro p{font-size:clamp(25px,3.3vw,54px);line-height:1.14;letter-spacing:-.02em;font-weight:500;text-wrap:pretty}
 
+.nav{position:absolute;z-index:3;top:0;right:0;display:flex;gap:26px;padding:22px var(--pad);font-weight:600;font-size:17px;transition:opacity .4s,visibility .4s}
+.nav a{text-decoration:none;padding:6px 0}.nav a:hover{color:var(--red)}
+.reel.on .nav{opacity:0;visibility:hidden}
+.sel{padding:0 var(--pad) clamp(30px,3.4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px}
+.sel,.about{scroll-margin-top:clamp(24px,4vw,56px)}.sel h2{margin:0}.sel p{color:var(--dim);font-size:clamp(17px,1.4vw,21px);max-width:34em;text-wrap:pretty}
+.about{padding:0 var(--pad) clamp(80px,10vw,160px);display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4.5vw,84px);align-items:center}
+.about img{display:block;width:100%;height:auto;border-radius:6px}
+.about p{font-size:clamp(18px,1.55vw,24px);line-height:1.5;max-width:33em;text-wrap:pretty}.about p+p{margin-top:1em}
 .grid{display:grid;align-items:start;grid-template-columns:repeat(12,1fr);gap:clamp(34px,3.4vw,58px) var(--gap);padding:0 var(--pad)}
 .t{grid-column:span 6;display:block;width:100%;text-decoration:none}
 .t.w{grid-column:span 12}.t.s{grid-column:span 4}.t.l{grid-column:span 8}
 .f{position:relative;display:block;overflow:hidden;aspect-ratio:1200/502;background:#1b1b1d;border-radius:6px}
 .t.l .f,.t.l+.t.s .f,.t.s.h .f{aspect-ratio:auto;height:clamp(200px,27.4vw,520px)}
 .f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.t[data-yt]:hover video,.t[data-mp4]:hover video{transform:scale(1.035)}
+button.t:hover video{transform:scale(1.035)}
 .go{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--fg);display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.25s}
 .go svg{width:14px;height:16px;fill:#0e0e0f;margin-left:3px}
 .t:hover .go,.t:focus-visible .go{opacity:1;transform:none}
+.sb{position:absolute;left:14px;bottom:14px;background:rgba(14,14,15,.82);font-weight:600;font-size:15px;line-height:1;padding:9px 13px;border-radius:99px}
 .c{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin-top:13px}
 .c b{font-weight:700;font-stretch:108%;font-size:clamp(18px,1.5vw,23px);letter-spacing:-.01em;line-height:1.25}
 .c i,.more i{font-style:normal;font-weight:500;font-size:16px;line-height:1.4}.c i{flex-basis:100%}.more i{grid-column:1/-1}
@@ -71,6 +80,10 @@ dialog{border:0;padding:0;background:none;width:100vw;height:100dvh;max-width:no
 dialog::backdrop{background:rgba(8,8,9,.94)}
 dialog .box{position:absolute;inset:64px var(--pad) var(--pad);display:grid;place-items:center}
 dialog iframe,dialog video{border:0;width:min(100%,calc((100dvh - 110px)*16/9));aspect-ratio:16/9;background:#000;border-radius:6px}
+dialog .box.st{overflow-y:auto;align-content:safe center;gap:22px}
+dialog .st iframe,dialog .st video{width:min(100%,calc((100dvh - 290px)*16/9))}
+dialog .story{width:min(100%,44em);font-size:19px;line-height:1.5;text-wrap:pretty}
+dialog .story b{display:block;font-size:24px;font-stretch:108%;margin-bottom:6px}
 dialog .x{position:absolute;top:16px;right:var(--pad);font-weight:700;font-size:18px;padding:6px 0}
 dialog .x:hover{color:var(--red)}
 
@@ -81,6 +94,7 @@ dialog .x:hover{color:var(--red)}
  .t.w .f{aspect-ratio:4/3}
  .pg{grid-template-columns:1fr}.pg .w{grid-column:auto}
  .more a{grid-template-columns:1fr}
+ .about{grid-template-columns:1fr}
  .c{display:block}.c span,.c i{display:block}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -88,6 +102,7 @@ dialog .x:hover{color:var(--red)}
 </head>
 <body>
 <header class="reel" id="reel">
+ <nav class="nav" aria-label="Page"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
  <video id="rv" src="video/pozadi21.mp4" poster="video/pozadi.jpg" muted autoplay loop playsinline></video>
  <div class="over">
   <div><h1>Lukáš “Masta”<br>Jirkovský</h1><p>Video editor and filmmaker, Prague</p></div>
@@ -96,6 +111,7 @@ dialog .x:hover{color:var(--red)}
 </header>
 <main>
 <section class="intro"><p>I shoot, edit, grade and finish video. Twenty years of music videos, fight sports, film effects and commercials, from a first idea to the final export.</p></section>
+<section class="sel" id="work"><h2>Selected work</h2><p>This is a small selection. I have finished more than a hundred projects since 2004, and most of them are not on this page.</p></section>
 <section class="grid" id="grid" aria-label="Selected work"></section>
 <section class="photo"><h2>Photography</h2><div class="pg">
 <button class="w" data-img="foto/jomhod.jpg"><img src="foto/jomhod.jpg" alt="Thai boxer lands a body kick, sweat flying off the opponent" loading="lazy" width="1800" height="900"><span class="c"><b>Jomhod Kiatadisak</b><span>Muay Thai</span></span></button>
@@ -105,8 +121,13 @@ dialog .x:hover{color:var(--red)}
 <button data-img="foto/lucerna.jpg"><img src="foto/lucerna.jpg" alt="Fighter walks down a lit runway into the Lucerna hall, black and white" loading="lazy" width="1800" height="900"><span class="c"><b>Jan Rudolf</b><span>Lucerna, Prague. New Year’s Eve fight night</span></span></button>
 </div></section>
 <section class="more"><h2>More work</h2><ul id="more"></ul></section>
+<section class="about" id="about"><img src="foto/masta.jpg" alt="Lukáš Jirkovský laughing in front of a red wall" loading="lazy" width="1100" height="1100"><div><h2>About me</h2>
+<p>I’m Lukáš, but most people call me Masta. I made my first music video in 2004, for the rapper Marpo, and I have been freelancing since 2006.</p>
+<p>Since then I have edited music videos for Nightwork, painted backgrounds for the TV series Cyril and Methodius, made stage projections for the musical Johanka z Arku and shot a documentary series about MMA fighters.</p>
+<p>The other half of my life is martial arts. I coach Muay Thai, and in 2001 I co-founded High Kick Company, where we make our own action films. It helps when I film fights: I know what is coming, so the camera is already there.</p>
+<p>I can take a video from the first idea to the final export, or step in for just one part of it.</p></div></section>
 </main>
-<footer><a class="m" href="mailto:mastoch@gmail.com">mastoch@gmail.com</a><p>Lukáš “Masta” Jirkovský, Prague, Czech Republic</p></footer>
+<footer id="contact"><a class="m" href="mailto:mastoch@gmail.com">mastoch@gmail.com</a><p>Lukáš “Masta” Jirkovský, Prague, Czech Republic</p></footer>
 <dialog id="d"><button class="x" id="x">Close</button><div class="box" id="box"></div></dialog>
 <script>
 // [loop, size, title, what I did, YouTube id | local mp4 | null]
@@ -158,11 +179,16 @@ const M=[
 ["Nightwork: Sexy Cool Driver","2012. Music video, post-production","czi-STuYIJ0"],
 ["Marpo: V Plamenech","2021. Music video. Director, camera, editor","8XgAYKPB1Qs"],
 ["I Am Fighter 4","2022. Aftermovie","kWX0nDvEMZ8"]];
+// Stories: key = first value in W. Shown under the video after a click.
+const S={
+jsem:"My first big project. I made it in 2004 for Marpo, and it was the first music video I ever did.",
+pisa:"A fight from a High Kick Company film we never finished. I am one of the two guys in it.",
+ohen:"The fire at the end is not generated. I composited it by hand in DaVinci Fusion."};
 const Y=(t,r)=>{const m=r.match(/^((?:Since )?\d{4})\. (.*)/);return `${m?`<i>${m[1]}</i>`:""}<b>${esc(t)}</b><span>${esc(m?m[2]:r)}</span>`};
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,"&amp;");
-$("grid").innerHTML=W.map(([v,s,t,r,l])=>{const out=l&&l.startsWith("http"),tag=out?"a":l?"button":"div",a=out?`href="${l}" target="_blank" rel="noopener"`:l?(l.endsWith(".mp4")?`data-mp4="${l}"`:`data-yt="${l}"`):"";
- return `<${tag} class="t ${s}" ${a}><span class="f"><video data-src="video/${v}.mp4" poster="video/${v}.jpg" muted loop playsinline preload="none"></video>${l?'<span class="go"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg></span>':""}</span><span class="c">${Y(t,r)}</span></${tag}>`}).join("");
-$("more").innerHTML=M.map(([t,r,y])=>`<li><a href="https://www.youtube.com/watch?v=${y}" data-yt="${y}">${Y(t,r)}</a></li>`).join("")+`<li><a href="https://www.youtube.com/@WhyThatShot" target="_blank" rel="noopener"><b>Why That Shot</b><span>My YouTube channel about how famous films were made, in Czech</span></a></li>`;
+$("grid").innerHTML=W.map(([v,s,t,r,l])=>{const out=l&&l.startsWith("http"),q=S[v],tag=out?"a":l||q?"button":"div",a=out?`href="${l}" target="_blank" rel="noopener"`:l?(l.endsWith(".mp4")?`data-mp4="${l}"`:`data-yt="${l}"`):q?`data-mp4="video/${v}.mp4" data-loop`:"";
+ return `<${tag} class="t ${s}" ${a}${q?` data-s="${v}"`:""}><span class="f"><video data-src="video/${v}.mp4" poster="video/${v}.jpg" muted loop playsinline preload="none"></video>${l?'<span class="go"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg></span>':""}${q?'<span class="sb">Read the story</span>':""}</span><span class="c">${Y(t,r)}</span></${tag}>`}).join("");
+$("more").innerHTML=M.map(([t,r,y])=>`<li><a href="https://www.youtube.com/watch?v=${y}" data-yt="${y}"${S[y]?` data-s="${y}"`:""}>${Y(t,r)}</a></li>`).join("")+`<li><a href="https://www.youtube.com/@WhyThatShot" target="_blank" rel="noopener"><b>Why That Shot</b><span>My YouTube channel about how famous films were made, in Czech</span></a></li>`;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"120px"});
 document.querySelectorAll("#grid video").forEach(v=>io.observe(v));
@@ -173,7 +199,7 @@ $("play").onclick=()=>{reel.classList.add("on");rv.src="video/showreel_v21.mp4";
 rv.onended=()=>{quiet();rv.play()};
 new IntersectionObserver(([e])=>{if(!e.isIntersecting)rv.pause();else if(!still)rv.play().catch(()=>{})},{threshold:.1}).observe(reel);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-yt],[data-mp4],[data-img]");if(!t)return;e.preventDefault();quiet();rv.pause();
- box.innerHTML=t.dataset.img?`<img src="${t.dataset.img}" alt="${t.querySelector("img").alt}">`:t.dataset.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.yt}?autoplay=1&rel=0" allow="autoplay;fullscreen;encrypted-media" allowfullscreen title="Video"></iframe>`:`<video src="${t.dataset.mp4}" controls autoplay playsinline></video>`;d.showModal()});
+ box.innerHTML=t.dataset.img?`<img src="${t.dataset.img}" alt="${t.querySelector("img").alt}">`:t.dataset.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.yt}?autoplay=1&rel=0" allow="autoplay;fullscreen;encrypted-media" allowfullscreen title="Video"></iframe>`:`<video src="${t.dataset.mp4}" controls autoplay playsinline ${"loop" in t.dataset?"loop muted":""}></video>`;const q=S[t.dataset.s];box.classList.toggle("st",!!q);if(q)box.innerHTML+=`<div class="story"><b>${t.querySelector("b").innerHTML}</b>${esc(q)}</div>`;d.showModal()});
 $("x").onclick=()=>d.close();box.onclick=e=>{if(e.target===box)d.close()};d.onclose=()=>box.innerHTML="";
 </script>
 </body>
