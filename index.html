@@ -63,12 +63,23 @@ dialog img{max-width:100%;max-height:calc(100dvh - 110px);border-radius:6px}
 
 .more{padding:clamp(80px,10vw,160px) var(--pad)}
 h2{font-size:clamp(34px,5vw,84px);margin-bottom:clamp(26px,3vw,48px)}
-.more ul{list-style:none;padding:0}
-.more a{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;align-items:baseline;padding:17px 0;border-top:1px solid #333235;text-decoration:none;transition:.2s}
-.more li:last-child a{border-bottom:1px solid #333235}
-.more b{font-size:clamp(19px,2vw,30px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
-.more span{color:var(--dim)}
-.more a:hover{color:var(--red);padding-left:14px}.more a:hover span{color:inherit}
+.more>p{max-width:44em;margin:-8px 0 clamp(26px,3vw,48px);color:var(--dim)}
+details{border-top:1px solid #333235}details:last-child{border-bottom:1px solid #333235}
+summary{display:flex;align-items:baseline;gap:20px;padding:15px 0;cursor:pointer;list-style:none;transition:.2s}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:clamp(30px,3.6vw,58px);font-weight:800;font-stretch:112%;letter-spacing:-.035em;line-height:1}
+summary span{color:var(--dim)}
+summary::after{content:"+";margin-left:auto;font-size:32px;line-height:1;font-weight:500}
+[open]>summary::after{content:"–"}
+summary:hover,[open]>summary{color:var(--red)}
+.yr{list-style:none;padding:2px 0 34px}
+.yr li{display:grid;grid-template-columns:1fr 1fr;gap:3px 24px;padding:11px 0;align-items:baseline}
+.yr b{font-size:clamp(18px,1.5vw,23px);font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.yr li>span{color:var(--dim)}
+.yr a{text-decoration-thickness:1px;text-underline-offset:.2em}.yr a:hover{color:var(--red)}
+.yr .ep{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px}
+.yr .ep a{padding:5px 0}
+.sel p a,.about p a{text-underline-offset:.2em;text-decoration-thickness:1px}.sel p a:hover,.about p a:hover{color:var(--red)}
 
 footer{background:var(--red);color:#0e0e0f;padding:clamp(60px,8vw,130px) var(--pad) var(--pad)}
 footer a.m{display:inline-block;font-weight:800;font-stretch:112%;letter-spacing:-.04em;line-height:1;font-size:clamp(29px,7.6vw,142px);text-decoration:none}
@@ -93,7 +104,7 @@ dialog .x:hover{color:var(--red)}
  .t .f,.t.l .f,.t.l+.t.s .f,.t.s.h .f{height:auto;aspect-ratio:16/9}
  .t.w .f{aspect-ratio:4/3}
  .pg{grid-template-columns:1fr}.pg .w{grid-column:auto}
- .more a{grid-template-columns:1fr}
+ .yr li{grid-template-columns:1fr}
  .about{grid-template-columns:1fr}
  .c{display:block}.c span,.c i{display:block}
 }
@@ -102,7 +113,7 @@ dialog .x:hover{color:var(--red)}
 </head>
 <body>
 <header class="reel" id="reel">
- <nav class="nav" aria-label="Page"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ <nav class="nav" aria-label="Page"><a href="#work">Work</a><a href="#years">Years</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
  <video id="rv" src="video/pozadi21.mp4" poster="video/pozadi.jpg" muted autoplay loop playsinline></video>
  <div class="over">
   <div><h1>Lukáš “Masta”<br>Jirkovský</h1><p>Video editor and filmmaker, Prague</p></div>
@@ -111,7 +122,7 @@ dialog .x:hover{color:var(--red)}
 </header>
 <main>
 <section class="intro"><p>I shoot, edit, grade and finish video. Twenty years of music videos, fight sports, film effects and commercials, from a first idea to the final export.</p></section>
-<section class="sel" id="work"><h2>Selected work</h2><p>This is a small selection. I have finished more than a hundred projects since 2004, and most of them are not on this page.</p></section>
+<section class="sel" id="work"><h2>Selected work</h2><p>This is a small selection. I have finished more than a hundred projects since 2004, so here are some favorites. The longer list is in <a href="#years">Work by year</a>.</p></section>
 <section class="grid" id="grid" aria-label="Selected work"></section>
 <section class="photo"><h2>Photography</h2><div class="pg">
 <button class="w" data-img="foto/jomhod.jpg"><img src="foto/jomhod.jpg" alt="Thai boxer lands a body kick, sweat flying off the opponent" loading="lazy" width="1800" height="900"><span class="c"><b>Jomhod Kiatadisak</b><span>Muay Thai</span></span></button>
@@ -120,19 +131,21 @@ dialog .x:hover{color:var(--red)}
 <button data-img="foto/prochazka.jpg"><img src="foto/prochazka.jpg" alt="Jiří Procházka shouts in the cage after a knockout" loading="lazy" width="1800" height="900"><span class="c"><b>Jiří Procházka</b><span>Brno. Seconds after the knockout</span></span></button>
 <button data-img="foto/lucerna.jpg"><img src="foto/lucerna.jpg" alt="Fighter walks down a lit runway into the Lucerna hall, black and white" loading="lazy" width="1800" height="900"><span class="c"><b>Jan Rudolf</b><span>Lucerna, Prague. New Year’s Eve fight night</span></span></button>
 </div></section>
-<section class="more"><h2>More work</h2><ul id="more"></ul></section>
+<section class="more" id="years"><h2>Work by year</h2><p>Click a year to see what I worked on. Links go where a video is still online.</p><div id="yl"></div></section>
 <section class="about" id="about"><img src="foto/masta.jpg" alt="Lukáš Jirkovský laughing in front of a red wall" loading="lazy" width="1100" height="1100"><div><h2>About me</h2>
-<p>I’m Lukáš, but most people call me Masta. I made my first music video in 2004, for the rapper Marpo, and I have been freelancing since 2006.</p>
-<p>Since then I have edited music videos for Nightwork, painted backgrounds for the TV series Cyril and Methodius, made stage projections for the musical Johanka z Arku and shot a documentary series about MMA fighters.</p>
-<p>The other half of my life is martial arts. I coach Muay Thai, and in 2001 I co-founded High Kick Company, where we make our own action films. It helps when I film fights: I know what is coming, so the camera is already there.</p>
-<p>I can take a video from the first idea to the final export, or step in for just one part of it.</p></div></section>
+<p>I’m Lukáš, but most people call me Masta. In 2001 my friends and I started High Kick Company and shot our own martial arts films on an analogue camera, probably the first in the Czech Republic to do it. We had no money, so we improvised, and I still use that on every shoot.</p>
+<p>In 2004 I made my first music video, for the rapper Marpo, and dozens more followed. I did the editing and post-production on Tepláky by Nightwork, which won the 2010 Anděl Award for Music Video of the Year.</p>
+<p>Today I mostly film and edit trailers, interviews and documentary series for combat sports. I also coach Muay Thai, so when I film a fight I know what is coming, and the camera is already there.</p>
+<p>I know the whole process, from filming through color grading to sound, and I deliver on time. I learn new tools quickly: I taught myself Blender from tutorials, and I use AI tools in my own projects.</p>
+<p>Films, games, history and making videos are the things I care about most.</p></div></section>
 </main>
 <footer id="contact"><a class="m" href="mailto:mastoch@gmail.com">mastoch@gmail.com</a><p>Lukáš “Masta” Jirkovský, Prague, Czech Republic</p></footer>
 <dialog id="d"><button class="x" id="x">Close</button><div class="box" id="box"></div></dialog>
+<script src="roky.js"></script>
 <script>
 // [loop, size, title, what I did, YouTube id | local mp4 | null]
 const W=[
-["thoren","w","Thoren Stories","2026. Own project made with generative AI",null],
+["thoren","w","Thoren Stories","2026. Own project made with generative AI","LLE2V4i2bW8"],
 ["ertel","","PML 20: Ertel vs Karpinski","2026. Promo made with generative AI, own concept","zIqAszMRg4k"],
 ["chase","","Chase in the Cloud","2026. Own project made with generative AI",null],
 ["teplaky","w","Nightwork: Tepláky","2010. Editing, post-production. Anděl Award, Music Video of the Year","yrqgdcqC7ZA"],
@@ -145,7 +158,7 @@ const W=[
 ["haya","w","Sky City Haya","2015. Sci-fi project, unreleased. Visual effects for the teaser","g9o83e0nOVQ"],
 ["stopy22","","Po stopách bojovníka: PML 22","2026. Documentary. Camera, editing, graphics","AgaIEJNdfvM"],
 ["stopy21","","Po stopách bojovníka: PML 21","2026. Documentary. Camera, editing, graphics","eQfde6U-0Rw"],
-["knihaknih","w","Nightwork: Kniha knih","2011. Music video. Editing, visual effects",null],
+["knihaknih","w","Nightwork: Kniha knih","2011. Music video. Editing, visual effects","H8kST1hxnoM"],
 ["pml4","","PML 4: Legends","2022. Trailer. Camera, editing, graphics","YNvTTVpyRCc"],
 ["pml6","","PML 6: Homecoming","2023. Trailer. Camera, editing, graphics","GK9CR9dZtJs"],
 ["gregus","w","PML 4: Greguš vs Spéth","2022. Teaser. Director, camera, editing, graphics","PKwQfB8RwIQ"],
@@ -164,7 +177,7 @@ const W=[
 ["mouchy","w","Mouchy: Bzzukot Show","2022. Music video. Camera, post-production, Unreal Engine environments","4ku9LRLLgfA"],
 ["nusle","","Nusle Bridge","2023. Own project. Blender","video/nusle_cele.mp4"],
 ["forest","","Forest Run","2023. Own project. Blender","video/forest_cele.mp4"],
-["egotrip","","Egotrip: My Perfection","2007. Music video. Editing, post-production","nrtFcZTT7Cw"],
+["egotrip","","Egotrip: My Perfection","2006. Music video. Editing, post-production","nrtFcZTT7Cw"],
 ["hodiny","","MZH: Hrací hodiny","2007. Music video. Editing, post-production","M1bxqILUYmk"],
 ["jsem","w","Marpo: Jsem","2004. Music video. My first big project","nYYtbDOOiJc"],
 ["focused","w","XFN Focused: Marpo, Vémola, Muradov","2018. Documentary series. Director, camera, editing, color grading, titles","ThrRKUxWx0U"],
@@ -173,12 +186,6 @@ const W=[
 ["smart","w","High Kick Company: Fight Smart","2026. Short action film","video/smart_cele.mp4"],
 ["pisa","w","High Kick Company: Masta vs Pisa","2008. Fight scene from an unfinished film. Co-creator and actor","S1-m6eVk8r8"],
 ["hkc","w","High Kick Company","Since 2001. Our own martial arts films","PBdbFxorV0g"]];
-const M=[
-["XFN Focused: Karlos Vémola","2018. Documentary series. Director, camera, editor","ixjNEr7CyBI"],
-["High Kick Company: Legend of Stoned Master","2002. Independent martial arts film","LaByv7vDLXw"],
-["Nightwork: Sexy Cool Driver","2012. Music video, post-production","czi-STuYIJ0"],
-["Marpo: V Plamenech","2021. Music video. Director, camera, editor","8XgAYKPB1Qs"],
-["I Am Fighter 4","2022. Aftermovie","kWX0nDvEMZ8"]];
 // Stories: key = first value in W. Shown under the video after a click.
 const S={
 jsem:"My first big project. I made it in 2004 for Marpo, and it was the first music video I ever did.",
@@ -188,7 +195,8 @@ const Y=(t,r)=>{const m=r.match(/^((?:Since )?\d{4})\. (.*)/);return `${m?`<i>${
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,"&amp;");
 $("grid").innerHTML=W.map(([v,s,t,r,l])=>{const out=l&&l.startsWith("http"),q=S[v],tag=out?"a":l||q?"button":"div",a=out?`href="${l}" target="_blank" rel="noopener"`:l?(l.endsWith(".mp4")?`data-mp4="${l}"`:`data-yt="${l}"`):q?`data-mp4="video/${v}.mp4" data-loop`:"";
  return `<${tag} class="t ${s}" ${a}${q?` data-s="${v}"`:""}><span class="f"><video data-src="video/${v}.mp4" poster="video/${v}.jpg" muted loop playsinline preload="none"></video>${l?'<span class="go"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg></span>':""}${q?'<span class="sb">Read the story</span>':""}</span><span class="c">${Y(t,r)}</span></${tag}>`}).join("");
-$("more").innerHTML=M.map(([t,r,y])=>`<li><a href="https://www.youtube.com/watch?v=${y}" data-yt="${y}"${S[y]?` data-s="${y}"`:""}>${Y(t,r)}</a></li>`).join("");
+const L=(u,t,y)=>u.includes("//")?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:u.includes("/")?`<a href="${u}" data-mp4="${u}">${t}</a>`:`<a href="https://www.youtube.com/watch?v=${u}" data-yt="${u}">${t}</a>`;
+$("yl").innerHTML=R.map(([y,v],i)=>`<details${i?"":" open"}><summary><b>${y}</b><span>${v.length} ${v.length>1?"projects":"project"}</span></summary><ul class="yr">${v.map(([t,r,l])=>`<li><b>${typeof l=="string"?L(l,esc(t)):esc(t)}</b><span>${esc(r)}</span>${Array.isArray(l)?`<span class="ep">${l.map(([n,u])=>L(u,esc(n))).join("")}</span>`:""}</li>`).join("")}</ul></details>`).join("");
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"120px"});
 document.querySelectorAll("#grid video").forEach(v=>io.observe(v));
