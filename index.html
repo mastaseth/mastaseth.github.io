@@ -188,7 +188,7 @@ const Y=(t,r)=>{const m=r.match(/^((?:Since )?\d{4})\. (.*)/);return `${m?`<i>${
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,"&amp;");
 $("grid").innerHTML=W.map(([v,s,t,r,l])=>{const out=l&&l.startsWith("http"),q=S[v],tag=out?"a":l||q?"button":"div",a=out?`href="${l}" target="_blank" rel="noopener"`:l?(l.endsWith(".mp4")?`data-mp4="${l}"`:`data-yt="${l}"`):q?`data-mp4="video/${v}.mp4" data-loop`:"";
  return `<${tag} class="t ${s}" ${a}${q?` data-s="${v}"`:""}><span class="f"><video data-src="video/${v}.mp4" poster="video/${v}.jpg" muted loop playsinline preload="none"></video>${l?'<span class="go"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg></span>':""}${q?'<span class="sb">Read the story</span>':""}</span><span class="c">${Y(t,r)}</span></${tag}>`}).join("");
-$("more").innerHTML=M.map(([t,r,y])=>`<li><a href="https://www.youtube.com/watch?v=${y}" data-yt="${y}"${S[y]?` data-s="${y}"`:""}>${Y(t,r)}</a></li>`).join("")+`<li><a href="https://www.youtube.com/@WhyThatShot" target="_blank" rel="noopener"><b>Why That Shot</b><span>My YouTube channel about how famous films were made, in Czech</span></a></li>`;
+$("more").innerHTML=M.map(([t,r,y])=>`<li><a href="https://www.youtube.com/watch?v=${y}" data-yt="${y}"${S[y]?` data-s="${y}"`:""}>${Y(t,r)}</a></li>`).join("");
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"120px"});
 document.querySelectorAll("#grid video").forEach(v=>io.observe(v));
