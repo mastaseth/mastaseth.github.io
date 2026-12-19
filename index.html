@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lukáš “Masta” Jirkovský, video editor and filmmaker</title>
+<meta name="description" content="Showreel and selected work of Lukáš “Masta” Jirkovský, video editor and filmmaker from Prague.">
+<style>
+@font-face{font-family:Archivo;src:url(font/Archivo.ttf);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--bg:#0e0e0f;--fg:#f3f2ef;--dim:#a3a19c;--red:#ff4127;--pad:clamp(16px,2.6vw,44px);--gap:clamp(10px,1.1vw,18px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font:400 17px/1.45 Archivo,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+h1,h2{font-weight:800;font-stretch:118%;letter-spacing:-.035em;line-height:.92}
+
+.reel{position:relative;height:100svh;min-height:480px;background:#000;overflow:hidden}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.12) 48%,rgba(0,0,0,.3));pointer-events:none;transition:opacity .4s}
+.over{position:absolute;z-index:2;inset:auto var(--pad) var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px;transition:opacity .4s,visibility .4s}
+h1{font-size:clamp(38px,8.4vw,160px)}
+.over p{font-size:clamp(17px,1.5vw,23px);margin-top:18px}
+.play{display:inline-flex;align-items:center;gap:14px;background:var(--red);color:#0e0e0f;font-weight:700;font-size:18px;padding:17px 26px 17px 22px;border-radius:99px;transition:background .2s}
+.play:hover{background:var(--fg)}
+.play svg{width:16px;height:18px;fill:currentColor}
+.reel.on::after,.reel.on .over{opacity:0;visibility:hidden}
+.reel.on video{object-fit:contain}
+
+.intro{padding:clamp(70px,10vw,170px) var(--pad) clamp(50px,6vw,100px);max-width:1500px}
+.intro p{font-size:clamp(25px,3.3vw,54px);line-height:1.14;letter-spacing:-.02em;font-weight:500;text-wrap:pretty}
+
+.grid{display:grid;align-items:start;grid-template-columns:repeat(12,1fr);gap:clamp(34px,3.4vw,58px) var(--gap);padding:0 var(--pad)}
+.t{grid-column:span 6;display:block;width:100%;text-decoration:none}
+.t.w{grid-column:span 12}.t.s{grid-column:span 4}.t.l{grid-column:span 8}
+.f{position:relative;display:block;overflow:hidden;aspect-ratio:1200/502;background:#1b1b1d;border-radius:6px}
+.t.l .f,.t.l+.t.s .f,.t.s.h .f{aspect-ratio:auto;height:clamp(200px,27.4vw,520px)}
+.f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.t[data-yt]:hover video,.t[data-mp4]:hover video{transform:scale(1.035)}
+.go{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--fg);display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.25s}
+.go svg{width:14px;height:16px;fill:#0e0e0f;margin-left:3px}
+.t:hover .go,.t:focus-visible .go{opacity:1;transform:none}
+.c{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin-top:13px}
+.c b{font-weight:700;font-stretch:108%;font-size:clamp(18px,1.5vw,23px);letter-spacing:-.01em;line-height:1.25}
+.c i,.more i{font-style:normal;font-weight:500;font-size:16px;line-height:1.4}.c i{flex-basis:100%}.more i{grid-column:1/-1}
+.c span{color:var(--dim);font-size:16px;line-height:1.5}
+
+.photo{padding:clamp(80px,10vw,160px) var(--pad) 0}
+.pg{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:clamp(34px,3.4vw,58px) var(--gap)}
+.pg button{display:block;width:100%;cursor:zoom-in}.pg .w{grid-column:span 2}
+.pg img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:6px}
+dialog img{max-width:100%;max-height:calc(100dvh - 110px);border-radius:6px}
+
+.more{padding:clamp(80px,10vw,160px) var(--pad)}
+h2{font-size:clamp(34px,5vw,84px);margin-bottom:clamp(26px,3vw,48px)}
+.more ul{list-style:none;padding:0}
+.more a{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;align-items:baseline;padding:17px 0;border-top:1px solid #333235;text-decoration:none;transition:.2s}
+.more li:last-child a{border-bottom:1px solid #333235}
+.more b{font-size:clamp(19px,2vw,30px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.more span{color:var(--dim)}
+.more a:hover{color:var(--red);padding-left:14px}.more a:hover span{color:inherit}
+
+footer{background:var(--red);color:#0e0e0f;padding:clamp(60px,8vw,130px) var(--pad) var(--pad)}
+footer a.m{display:inline-block;font-weight:800;font-stretch:112%;letter-spacing:-.04em;line-height:1;font-size:clamp(29px,7.6vw,142px);text-decoration:none}
+footer a.m:hover{color:var(--fg)}
+footer p{margin-top:clamp(50px,7vw,110px);font-size:18px;font-weight:500}
+footer :focus-visible{outline-color:#0e0e0f}
+
+dialog{border:0;padding:0;background:none;width:100vw;height:100dvh;max-width:none;max-height:none;color:var(--fg)}
+dialog::backdrop{background:rgba(8,8,9,.94)}
+dialog .box{position:absolute;inset:64px var(--pad) var(--pad);display:grid;place-items:center}
+dialog iframe,dialog video{border:0;width:min(100%,calc((100dvh - 110px)*16/9));aspect-ratio:16/9;background:#000;border-radius:6px}
+dialog .x{position:absolute;top:16px;right:var(--pad);font-weight:700;font-size:18px;padding:6px 0}
+dialog .x:hover{color:var(--red)}
+
+@media(max-width:820px){
+ .reel{height:78svh}
+ .t,.t.s,.t.l,.t.w{grid-column:span 12}
+ .t .f,.t.l .f,.t.l+.t.s .f,.t.s.h .f{height:auto;aspect-ratio:16/9}
+ .t.w .f{aspect-ratio:4/3}
+ .pg{grid-template-columns:1fr}.pg .w{grid-column:auto}
+ .more a{grid-template-columns:1fr}
+ .c{display:block}.c span,.c i{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="reel" id="reel">
+ <video id="rv" src="video/pozadi21.mp4" poster="video/pozadi.jpg" muted autoplay loop playsinline></video>
+ <div class="over">
+  <div><h1>Lukáš “Masta”<br>Jirkovský</h1><p>Video editor and filmmaker, Prague</p></div>
+  <button class="play" id="play"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg>Play showreel with sound</button>
+ </div>
+</header>
+<main>
+<section class="intro"><p>I shoot, edit, grade and finish video. Twenty years of music videos, fight sports, film effects and commercials, from a first idea to the final export.</p></section>
+<section class="grid" id="grid" aria-label="Selected work"></section>
+<section class="photo"><h2>Photography</h2><div class="pg">
+<button class="w" data-img="foto/jomhod.jpg"><img src="foto/jomhod.jpg" alt="Thai boxer lands a body kick, sweat flying off the opponent" loading="lazy" width="1800" height="900"><span class="c"><b>Jomhod Kiatadisak</b><span>Muay Thai</span></span></button>
+<button data-img="foto/zadera.jpg"><img src="foto/zadera.jpg" alt="Opponent drops to one knee in the ring under Petr Záděra's punches" loading="lazy" width="1800" height="900"><span class="c"><b>Petr Záděra</b><span>Night of Warriors. The finish</span></span></button>
+<button data-img="foto/vondracek.jpg"><img src="foto/vondracek.jpg" alt="Petr Vondráček stands over an opponent lying on the canvas at dusk" loading="lazy" width="1400" height="732"><span class="c"><b>Petr Vondráček</b><span>Yangames</span></span></button>
+<button data-img="foto/prochazka.jpg"><img src="foto/prochazka.jpg" alt="Jiří Procházka shouts in the cage after a knockout" loading="lazy" width="1800" height="900"><span class="c"><b>Jiří Procházka</b><span>Brno. Seconds after the knockout</span></span></button>
+<button data-img="foto/lucerna.jpg"><img src="foto/lucerna.jpg" alt="Fighter walks down a lit runway into the Lucerna hall, black and white" loading="lazy" width="1800" height="900"><span class="c"><b>Jan Rudolf</b><span>Lucerna, Prague. New Year’s Eve fight night</span></span></button>
+</div></section>
+<section class="more"><h2>More work</h2><ul id="more"></ul></section>
+</main>
+<footer><a class="m" href="mailto:mastoch@gmail.com">mastoch@gmail.com</a><p>Lukáš “Masta” Jirkovský, Prague, Czech Republic</p></footer>
+<dialog id="d"><button class="x" id="x">Close</button><div class="box" id="box"></div></dialog>
+<script>
+// [loop, size, title, what I did, YouTube id | local mp4 | null]
+const W=[
+["thoren","w","Thoren Stories","2026. Own project made with generative AI",null],
+["ertel","","PML 20: Ertel vs Karpinski","2026. Promo made with generative AI, own concept","zIqAszMRg4k"],
+["chase","","Chase in the Cloud","2026. Own project made with generative AI",null],
+["teplaky","w","Nightwork: Tepláky","2010. Editing, post-production. Anděl Award, Music Video of the Year","yrqgdcqC7ZA"],
+["conor","","Marpo: Conor McGregor","2018. Music video, New York. Director, camera, post-production","3VB4b_0-YIo"],
+["hillbilly","","Marpo: Hillbilly","2021. Music video. Director, camera, editor","ox-JcgbrtgE"],
+["cyril","l","Cyril and Methodius","2013. TV series. Matte painting, visual effects, end titles","afysLq3obTE"],
+["cervena","s","Lucia Šoralová: Červená","2013. Editing, color grading","zhJQyoOsLjA"],
+["johanka","","Johanka z Arku: Most přes minulost","2009. Music video. Editing, visual effects, post-production","vFBEH9I1YX0"],
+["fortuna","","Fortuna","2026. Commercial made with generative AI",null],
+["haya","w","Sky City Haya","2015. Sci-fi project, unreleased. Visual effects for the teaser","g9o83e0nOVQ"],
+["stopy22","","Po stopách bojovníka: PML 22","2026. Documentary. Camera, editing, graphics","AgaIEJNdfvM"],
+["stopy21","","Po stopách bojovníka: PML 21","2026. Documentary. Camera, editing, graphics","eQfde6U-0Rw"],
+["knihaknih","w","Nightwork: Kniha knih","2011. Music video. Editing, visual effects",null],
+["pml4","","PML 4: Legends","2022. Trailer. Camera, editing, graphics","YNvTTVpyRCc"],
+["pml6","","PML 6: Homecoming","2023. Trailer. Camera, editing, graphics","GK9CR9dZtJs"],
+["gregus","w","PML 4: Greguš vs Spéth","2022. Teaser. Director, camera, editing, graphics","PKwQfB8RwIQ"],
+["travel","","Bali, Singapore, Hong Kong","2017. Own travel film. Camera, drone, editing, color grading",null],
+["angkor","","Angkor Wat","2020. Own travel film. Camera, editing, color grading",null],
+["malina","","PML 7: Tutura vs Malina","2023. Promo. Producer, director, camera, editing","H0DhKc47X-E"],
+["ohen","","PML 12: Road to Rajadamnern","2024. Trailer. Producer, director, camera, editing, compositing in DaVinci Fusion","AMvkMvqirZ0"],
+["mawar","s h","Mawar","2026. PML promo. All roles","4D1FN9QsHPQ"],
+["ledky","l","PML fighter entrances","2026. Graphics for LED screens",null],
+["cepo","","Fortuna: Vlasto Čepo","2026. Promo made with generative AI",null],
+["telly","","Telly","2026. Christmas commercial made with generative AI","7sLSvi9Y4Kk"],
+["panacky","w","Nightwork: 4-3-2-1 Tancuj","2013. Music video. Editing, post-production","SueKSlCFS4A"],
+["sinner","","Marpo: Sinner","2021. Music video. Director, camera, editor","z1A0nJUiQkw"],
+["badman","","Marpo: Bad Man","2021. Music video. Director, camera, editor","K5WN4InOh8I"],
+["newelement","w","New Element: Já vím, že chceš","2013. Music video. Post-production in After Effects","-hEc1JtcVQw"],
+["mouchy","w","Mouchy: Bzzukot Show","2022. Music video. Camera, post-production, Unreal Engine environments","4ku9LRLLgfA"],
+["nusle","","Nusle Bridge","2023. Own project. Blender","video/nusle_cele.mp4"],
+["forest","","Forest Run","2023. Own project. Blender","video/forest_cele.mp4"],
+["egotrip","","Egotrip: My Perfection","2007. Music video. Editing, post-production","nrtFcZTT7Cw"],
+["hodiny","","MZH: Hrací hodiny","2007. Music video. Editing, post-production","M1bxqILUYmk"],
+["jsem","w","Marpo: Jsem","2004. Music video. My first big project","nYYtbDOOiJc"],
+["focused","w","XFN Focused: Marpo, Vémola, Muradov","2018. Documentary series. Director, camera, editing, color grading, titles","ThrRKUxWx0U"],
+["xfn","","XFN 11","2018. Aftermovie","VGQsLD9wAmM"],
+["ko","","Lukáš Antal: knockout","2025. PML 14, reel. Camera, editing","video/ko_cele.mp4"],
+["smart","w","High Kick Company: Fight Smart","2026. Short action film","video/smart_cele.mp4"],
+["pisa","w","High Kick Company: Masta vs Pisa","2008. Fight scene from an unfinished film. Co-creator and actor","S1-m6eVk8r8"],
+["hkc","w","High Kick Company","Since 2001. Our own martial arts films","PBdbFxorV0g"]];
+const M=[
+["XFN Focused: Karlos Vémola","2018. Documentary series. Director, camera, editor","ixjNEr7CyBI"],
+["High Kick Company: Legend of Stoned Master","2002. Independent martial arts film","LaByv7vDLXw"],
+["Nightwork: Sexy Cool Driver","2012. Music video, post-production","czi-STuYIJ0"],
+["Marpo: V Plamenech","2021. Music video. Director, camera, editor","8XgAYKPB1Qs"],
+["I Am Fighter 4","2022. Aftermovie","kWX0nDvEMZ8"]];
+const Y=(t,r)=>{const m=r.match(/^((?:Since )?\d{4})\. (.*)/);return `${m?`<i>${m[1]}</i>`:""}<b>${esc(t)}</b><span>${esc(m?m[2]:r)}</span>`};
+const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,"&amp;");
+$("grid").innerHTML=W.map(([v,s,t,r,l])=>{const out=l&&l.startsWith("http"),tag=out?"a":l?"button":"div",a=out?`href="${l}" target="_blank" rel="noopener"`:l?(l.endsWith(".mp4")?`data-mp4="${l}"`:`data-yt="${l}"`):"";
+ return `<${tag} class="t ${s}" ${a}><span class="f"><video data-src="video/${v}.mp4" poster="video/${v}.jpg" muted loop playsinline preload="none"></video>${l?'<span class="go"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg></span>':""}</span><span class="c">${Y(t,r)}</span></${tag}>`}).join("");
+$("more").innerHTML=M.map(([t,r,y])=>`<li><a href="https://www.youtube.com/watch?v=${y}" data-yt="${y}">${Y(t,r)}</a></li>`).join("")+`<li><a href="https://www.youtube.com/@WhyThatShot" target="_blank" rel="noopener"><b>Why That Shot</b><span>My YouTube channel about how famous films were made, in Czech</span></a></li>`;
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"120px"});
+document.querySelectorAll("#grid video").forEach(v=>io.observe(v));
+const rv=$("rv"),reel=$("reel"),d=$("d"),box=$("box");
+if(still)rv.pause();
+function quiet(){if(!reel.classList.contains("on"))return;reel.classList.remove("on");rv.controls=false;rv.muted=true;rv.loop=true;rv.src="video/pozadi21.mp4"}
+$("play").onclick=()=>{reel.classList.add("on");rv.src="video/showreel_v21.mp4";rv.loop=false;rv.muted=false;rv.controls=true;rv.play()};
+rv.onended=()=>{quiet();rv.play()};
+new IntersectionObserver(([e])=>{if(!e.isIntersecting)rv.pause();else if(!still)rv.play().catch(()=>{})},{threshold:.1}).observe(reel);
+document.addEventListener("click",e=>{const t=e.target.closest("[data-yt],[data-mp4],[data-img]");if(!t)return;e.preventDefault();quiet();rv.pause();
+ box.innerHTML=t.dataset.img?`<img src="${t.dataset.img}" alt="${t.querySelector("img").alt}">`:t.dataset.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.yt}?autoplay=1&rel=0" allow="autoplay;fullscreen;encrypted-media" allowfullscreen title="Video"></iframe>`:`<video src="${t.dataset.mp4}" controls autoplay playsinline></video>`;d.showModal()});
+$("x").onclick=()=>d.close();box.onclick=e=>{if(e.target===box)d.close()};d.onclose=()=>box.innerHTML="";
+</script>
+</body>
+</html>
