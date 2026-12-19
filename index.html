@@ -203,7 +203,7 @@ document.querySelectorAll("#grid video").forEach(v=>io.observe(v));
 const rv=$("rv"),reel=$("reel"),d=$("d"),box=$("box");
 if(still)rv.pause();
 function quiet(){if(!reel.classList.contains("on"))return;reel.classList.remove("on");rv.controls=false;rv.muted=true;rv.loop=true;rv.src="video/pozadi21.mp4"}
-$("play").onclick=()=>{reel.classList.add("on");rv.src="video/showreel_v21.mp4";rv.loop=false;rv.muted=false;rv.controls=true;rv.play()};
+$("play").onclick=()=>{reel.classList.add("on");rv.src="video/showreel_v22.mp4";rv.loop=false;rv.muted=false;rv.controls=true;rv.play()};
 rv.onended=()=>{quiet();rv.play()};
 new IntersectionObserver(([e])=>{if(!e.isIntersecting)rv.pause();else if(!still)rv.play().catch(()=>{})},{threshold:.1}).observe(reel);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-yt],[data-mp4],[data-img]");if(!t)return;e.preventDefault();quiet();rv.pause();
