@@ -1,5 +1,5 @@
 // Seznam prací po letech, vyrábí ho showreel_stavba/data25.py
-const R=[[2026,[["Thoren Stories","Personal project made with generative AI","LLE2V4i2bW8"],
+const R=[[2026,[["Thoren Stories","Personal project made with generative AI","nC55evFMb3E"],
 ["Chase in the Cloud","Personal project made with generative AI","video/chase_cele.mp4"],
 ["Fortuna: Slovnaft Cup","Promo made with generative AI","https://www.facebook.com/reel/4042824949351855/"],
 ["Fortuna: Vlasto Čepo","Promo made with generative AI","https://www.facebook.com/reel/1335066238119721/"],
