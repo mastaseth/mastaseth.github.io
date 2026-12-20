@@ -23,7 +23,7 @@ const R=[[2026,[["Tales of Vorna: The Thoren Saga","Episode 1: Grey Teeth. Perso
 ["Losene Keita spars with a PML champion","Camera, editing","DPFny4oUmiU"],
 ["Event","Filming, TV promo, reels, LED screen graphics",null]]],
 ["Czech women’s basketball league","Filming players",null],
-["High Kick Company: Fight Smart","Short action film","video/smart_cele.mp4"],
+["High Kick Company: Fight Smart","Short action film. Fight choreography with the team, editing, sound design, closing ident","video/smart_cele.mp4"],
 ["Slovak Muaythai Association","Filming",null],
 ["KSW 114","Fighter shoots",null]]],[2025,[["PML 17","Prague, 8 November 2025",[["Po stopách bojovníka","Documentary series. Camera, editing, graphics",[["Polívka, Kolínská 1","5jUHlDfQDqg"],
 ["Polívka, Kolínská 2","XGfHzdt5HMg"],

@@ -222,7 +222,7 @@ const W=[
 ["focused","w","XFN Focused: Marpo, Vémola, Muradov","2018. Documentary series","ThrRKUxWx0U","Director, camera, editing, color grading, titles"],
 ["xfn","","XFN 11","2018. Aftermovie","VGQsLD9wAmM","Camera, editing"],
 ["ko","","Lukáš Antal: knockout","2025. PML 14, reel","video/ko_cele.mp4","Camera, editing"],
-["smart","w","High Kick Company: Fight Smart","2026. Short action film","video/smart_cele.mp4","Everything, from the idea to the final edit"],
+["smart","w","High Kick Company: Fight Smart","2026. Short action film","video/smart_cele.mp4","Fight choreography with the team, editing, sound design, closing ident"],
 ["pisa","w","High Kick Company: Masta vs Pisa","2008. Fight scene from an unfinished film","S1-m6eVk8r8","Co-creator, actor"],
 ["hkc","w","High Kick Company","Since 2001. Our own martial arts films","PBdbFxorV0g","Co-founder, all production stages"]];
 // Stories: key = first value in W. Shown under the video after a click.
@@ -230,7 +230,7 @@ const S={
 jsem:"My first big project. I made it in 2004 for Marpo, and it was the first music video I ever did.",
 pisa:"A fight from a High Kick Company film we never finished. I am one of the two guys in it.",
 ohen:"The fire at the end is not generated. I composited it by hand in DaVinci Fusion."};
-const Y=(t,r,w)=>{const m=r.match(/^((?:Since )?\d{4})\. (.*)/);return `${m?`<i>${m[1]}</i>`:""}<b>${esc(t)}</b><span>${esc(m?m[2]:r)}</span>${w?`<span class="my"><em>My work</em> ${esc(w)}</span>`:""}`};
+const Y=(t,r,w)=>{const m=r.match(/^((?:Since )?\d{4})\. (.*)/);return `${m?`<i>${m[1]}</i>`:""}<b>${esc(t)}</b><span>${esc(m?m[2]:r)}</span>${w?`<span class="my"><em>My role</em> ${esc(w)}</span>`:""}`};
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,"&amp;");
 $("grid").innerHTML=W.map(([v,s,t,r,l,w])=>{const out=l&&l.startsWith("http"),q=S[v],tag=out?"a":l||q?"button":"div",a=out?`href="${l}" target="_blank" rel="noopener"`:l?(l.endsWith(".mp4")?`data-mp4="${l}"`:`data-yt="${l}"`):q?`data-mp4="video/${v}.mp4" data-loop`:"";
  return `<${tag} class="t ${s}" ${a}${q?` data-s="${v}"`:""}><span class="f"><video data-src="video/${v}.mp4" poster="video/${v}.jpg" muted loop playsinline preload="none"></video>${l?'<span class="go"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg></span>':""}${q?'<span class="sb">Read the story</span>':""}</span><span class="c">${Y(t,r,w)}</span></${tag}>`}).join("");
