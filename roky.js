@@ -238,7 +238,7 @@ const R=[[2026,[["Thoren Stories","Own project made with generative AI","LLE2V4i
 ["SaSaZu: Happy New Year","Video","gInz-_QxS2I"],
 ["SaSaZu: Asia Trip","Video",null],
 ["Top Ten MMA: In the Cage","Commercial","ezjGGfEzlcc"],
-["Enfusion, Lucerna","Poster for a kickboxing event",null]]],[2010,[["Nightwork: Tepláky","Music video. Editing, post-production. Anděl Award, Music Video of the Year","yrqgdcqC7ZA"],
+["Enfusion, Lucerna","Poster for a kickboxing event",null]]],[2010,[["Nightwork: Tepláky","Music video. Camera, editing, post-production. Anděl Award, Music Video of the Year","yrqgdcqC7ZA"],
 ["Johanka z Arku","New stage projections for the musical",null],
 ["Top Ten","Commercials for a fight gear brand. Director, camera, editing, post-production",[["Top Ten MMA","4AgfRxHj0wE"],
 ["Top Ten Individuals","fxe8W-IvfwU"]]],
