@@ -51,6 +51,7 @@ h1{font-size:clamp(38px,8.4vw,160px)}
 button.t:hover video{transform:scale(1.035)}
 .go{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--fg);display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.25s}
 .go svg{width:14px;height:16px;fill:#0e0e0f;margin-left:3px}
+.t .c .my{display:block;flex-basis:100%;margin-top:3px;color:var(--fg)}.my em{font-style:normal;font-weight:700;margin-right:.35em}
 .t:hover .go,.t:focus-visible .go{opacity:1;transform:none}
 .sb{position:absolute;left:14px;bottom:14px;background:rgba(14,14,15,.82);font-weight:600;font-size:15px;line-height:1;padding:9px 13px;border-radius:99px}
 .c{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin-top:13px}
@@ -181,58 +182,58 @@ dialog .x:hover{color:var(--red)}
 <dialog id="d"><button class="x" id="x">Close</button><div class="box" id="box"></div></dialog>
 <script src="roky.js"></script>
 <script>
-// [loop, size, title, what I did, YouTube id | local mp4 | null]
+// [loop, size, title, year and what it is, YouTube id | local mp4 | null, what I did]
 const W=[
-["thoren","w","Tales of Vorna: The Thoren Saga","2026. Episode 1: Grey Teeth. Personal project made with generative AI","nC55evFMb3E"],
-["ertel","","PML 20: Ertel vs Karpinski","2026. Promo made with generative AI, original concept","zIqAszMRg4k"],
-["chase","","Chase in the Cloud","2026. Personal project made with generative AI","video/chase_cele.mp4"],
-["teplaky","w","Nightwork: Tepláky","2010. Camera, editing, post-production. Anděl Award, Music Video of the Year","yrqgdcqC7ZA"],
-["conor","","Marpo: Conor McGregor","2018. Music video, New York. Director, camera, post-production","3VB4b_0-YIo"],
-["hillbilly","","Marpo: Hillbilly","2021. Music video. Director, camera, editor","ox-JcgbrtgE"],
-["cyril","l","Cyril and Methodius","2013. TV series. Matte painting, visual effects, end titles","afysLq3obTE"],
-["cervena","s m","Lucia Šoralová: Červená","2013. Editing, color grading","zhJQyoOsLjA"],
-["johanka","m","Johanka z Arku: Most přes minulost","2009. Music video. Editing, visual effects, post-production","vFBEH9I1YX0"],
-["fortuna","","Fortuna: Slovak national football team","2026. Promo made with generative AI",null],
-["stopy22","","Po stopách bojovníka: PML 22","2026. Documentary. Camera, editing, graphics","AgaIEJNdfvM"],
-["stopy21","","Po stopách bojovníka: PML 21","2026. Documentary. Camera, editing, graphics","eQfde6U-0Rw"],
-["knihaknih","w","Nightwork: Kniha knih","2011. Music video. Editing, visual effects","video/knihaknih_cele.mp4"],
-["pml4","","PML 4: Legends","2022. Trailer. Camera, editing, graphics","YNvTTVpyRCc"],
-["pml6","","PML 6: Homecoming","2023. Trailer. Camera, editing, graphics","GK9CR9dZtJs"],
-["gregus","w","PML 4: Greguš vs Spéth","2022. Teaser. Director, camera, editing, graphics","PKwQfB8RwIQ"],
-["travel","","Bali, Singapore, Hong Kong","2017. Personal travel film. Camera, drone, editing, color grading",null],
-["angkor","","Angkor Wat","2020. Personal travel film. Camera, editing, color grading",null],
-["malina","","PML 7: Tutura vs Malina","2023. Promo. Producer, director, camera, editing","H0DhKc47X-E"],
-["ohen","","PML 12: Road to Rajadamnern","2024. Trailer. Producer, director, camera, editing, compositing in DaVinci Fusion","AMvkMvqirZ0"],
-["mawar","s h","Mawar","2026. PML promo. All roles","4D1FN9QsHPQ"],
-["ledky","l","PML fighter entrances","2026. Graphics for LED screens","video/ledky_cele.mp4"],
-["cepo","","Fortuna: Vlasto Čepo","2026. Promo made with generative AI","https://www.facebook.com/reel/1335066238119721/"],
-["telly","","Telly","2026. Christmas commercial made with generative AI","7sLSvi9Y4Kk"],
-["panacky","w","Nightwork: 4-3-2-1 Tancuj","2013. Music video. Editing, post-production","SueKSlCFS4A"],
-["sinner","","Marpo: Sinner","2021. Music video. Director, camera, editor","z1A0nJUiQkw"],
-["badman","","Marpo: Bad Man","2021. Music video. Director, camera, editor","K5WN4InOh8I"],
-["haya","s m","Sky City Haya","2015. Sci-fi project, unreleased. Visual effects for the teaser","g9o83e0nOVQ"],
-["newelement","s m","New Element: Já vím, že chceš","2013. Music video. Post-production in After Effects","-hEc1JtcVQw"],
-["mouchy","s m","Mouchy: Bzzukot Show","2022. Music video. Camera, post-production, Unreal Engine environments","4ku9LRLLgfA"],
-["nusle","","Nusle Bridge","2023. Personal project. Blender","video/nusle_cele.mp4"],
-["forest","","Forest Run","2023. Personal project. Blender","video/forest_cele.mp4"],
-["egotrip","","Egotrip: My Perfection","2006. Music video. Editing, post-production","nrtFcZTT7Cw"],
-["hodiny","","MZH: Hrací hodiny","2007. Music video. Editing, post-production","M1bxqILUYmk"],
-["jsem","w","Marpo: Jsem","2004. Music video. My first big project","nYYtbDOOiJc"],
-["focused","w","XFN Focused: Marpo, Vémola, Muradov","2018. Documentary series. Director, camera, editing, color grading, titles","ThrRKUxWx0U"],
-["xfn","","XFN 11","2018. Aftermovie","VGQsLD9wAmM"],
-["ko","","Lukáš Antal: knockout","2025. PML 14, reel. Camera, editing","video/ko_cele.mp4"],
-["smart","w","High Kick Company: Fight Smart","2026. Short action film","video/smart_cele.mp4"],
-["pisa","w","High Kick Company: Masta vs Pisa","2008. Fight scene from an unfinished film. Co-creator and actor","S1-m6eVk8r8"],
-["hkc","w","High Kick Company","Since 2001. Our own martial arts films","PBdbFxorV0g"]];
+["thoren","w","Tales of Vorna: The Thoren Saga","2026. Episode 1: Grey Teeth. Personal project","nC55evFMb3E","Script, directing, AI video generation, editing"],
+["ertel","","PML 20: Ertel vs Karpinski","2026. Promo made with generative AI","zIqAszMRg4k","Original concept, AI video generation, editing"],
+["chase","","Chase in the Cloud","2026. Personal project","video/chase_cele.mp4","Concept, AI video generation, editing"],
+["teplaky","w","Nightwork: Tepláky","2010. Music video. Anděl Award, Music Video of the Year","yrqgdcqC7ZA","Camera, editing, post-production"],
+["conor","","Marpo: Conor McGregor","2018. Music video, New York","3VB4b_0-YIo","Director, camera, post-production"],
+["hillbilly","","Marpo: Hillbilly","2021. Music video","ox-JcgbrtgE","Director, camera, editing"],
+["cyril","l","Cyril and Methodius","2013. TV series","afysLq3obTE","Matte painting, visual effects, end titles"],
+["cervena","s m","Lucia Šoralová: Červená","2013. Music video","zhJQyoOsLjA","Editing, color grading"],
+["johanka","m","Johanka z Arku: Most přes minulost","2009. Music video","vFBEH9I1YX0","Editing, visual effects, post-production"],
+["fortuna","","Fortuna: Slovak national football team","2026. Promo made with generative AI",null,""],
+["stopy22","","Po stopách bojovníka: PML 22","2026. Documentary","AgaIEJNdfvM","Camera, editing, graphics"],
+["stopy21","","Po stopách bojovníka: PML 21","2026. Documentary","eQfde6U-0Rw","Camera, editing, graphics"],
+["knihaknih","w","Nightwork: Kniha knih","2011. Music video","video/knihaknih_cele.mp4","Editing, visual effects"],
+["pml4","","PML 4: Legends","2022. Trailer","YNvTTVpyRCc","Camera, editing, graphics"],
+["pml6","","PML 6: Homecoming","2023. Trailer","GK9CR9dZtJs","Camera, editing, graphics"],
+["gregus","w","PML 4: Greguš vs Spéth","2022. Teaser","PKwQfB8RwIQ","Director, camera, editing, graphics"],
+["travel","","Bali, Singapore, Hong Kong","2017. Personal travel film",null,"Camera, drone, editing, color grading"],
+["angkor","","Angkor Wat","2020. Personal travel film",null,"Camera, editing, color grading"],
+["malina","","PML 7: Tutura vs Malina","2023. Promo","H0DhKc47X-E","Producer, director, camera, editing"],
+["ohen","","PML 12: Road to Rajadamnern","2024. Trailer","AMvkMvqirZ0","Producer, director, camera, editing, compositing in DaVinci Fusion"],
+["mawar","s h","Mawar","2026. PML promo","4D1FN9QsHPQ","Everything, from the idea to the final edit"],
+["ledky","l","PML fighter entrances","2026. LED screens in the arena","video/ledky_cele.mp4","Graphics"],
+["cepo","","Fortuna: Vlasto Čepo","2026. Promo made with generative AI","https://www.facebook.com/reel/1335066238119721/",""],
+["telly","","Telly","2026. Christmas commercial made with generative AI","7sLSvi9Y4Kk",""],
+["panacky","w","Nightwork: 4-3-2-1 Tancuj","2013. Music video","SueKSlCFS4A","Editing, post-production"],
+["sinner","","Marpo: Sinner","2021. Music video","z1A0nJUiQkw","Director, camera, editing"],
+["badman","","Marpo: Bad Man","2021. Music video","K5WN4InOh8I","Director, camera, editing"],
+["haya","s m","Sky City Haya","2015. Sci-fi teaser, unreleased project","g9o83e0nOVQ","Visual effects"],
+["newelement","s m","New Element: Já vím, že chceš","2013. Music video","-hEc1JtcVQw","Post-production in After Effects"],
+["mouchy","s m","Mouchy: Bzzukot Show","2022. Music video","4ku9LRLLgfA","Camera, post-production, Unreal Engine environments"],
+["nusle","","Nusle Bridge","2023. Personal project","video/nusle_cele.mp4","3D animation in Blender"],
+["forest","","Forest Run","2023. Personal project","video/forest_cele.mp4","3D animation in Blender"],
+["egotrip","","Egotrip: My Perfection","2006. Music video","nrtFcZTT7Cw","Editing, post-production"],
+["hodiny","","MZH: Hrací hodiny","2007. Music video","M1bxqILUYmk","Editing, post-production"],
+["jsem","w","Marpo: Jsem","2004. Music video. My first big project","nYYtbDOOiJc","Director, editing, post-production"],
+["focused","w","XFN Focused: Marpo, Vémola, Muradov","2018. Documentary series","ThrRKUxWx0U","Director, camera, editing, color grading, titles"],
+["xfn","","XFN 11","2018. Aftermovie","VGQsLD9wAmM","Camera, editing"],
+["ko","","Lukáš Antal: knockout","2025. PML 14, reel","video/ko_cele.mp4","Camera, editing"],
+["smart","w","High Kick Company: Fight Smart","2026. Short action film","video/smart_cele.mp4",""],
+["pisa","w","High Kick Company: Masta vs Pisa","2008. Fight scene from an unfinished film","S1-m6eVk8r8","Co-creator, actor"],
+["hkc","w","High Kick Company","Since 2001. Our own martial arts films","PBdbFxorV0g",""]];
 // Stories: key = first value in W. Shown under the video after a click.
 const S={
 jsem:"My first big project. I made it in 2004 for Marpo, and it was the first music video I ever did.",
 pisa:"A fight from a High Kick Company film we never finished. I am one of the two guys in it.",
 ohen:"The fire at the end is not generated. I composited it by hand in DaVinci Fusion."};
-const Y=(t,r)=>{const m=r.match(/^((?:Since )?\d{4})\. (.*)/);return `${m?`<i>${m[1]}</i>`:""}<b>${esc(t)}</b><span>${esc(m?m[2]:r)}</span>`};
+const Y=(t,r,w)=>{const m=r.match(/^((?:Since )?\d{4})\. (.*)/);return `${m?`<i>${m[1]}</i>`:""}<b>${esc(t)}</b><span>${esc(m?m[2]:r)}</span>${w?`<span class="my"><em>My work</em> ${esc(w)}</span>`:""}`};
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,"&amp;");
-$("grid").innerHTML=W.map(([v,s,t,r,l])=>{const out=l&&l.startsWith("http"),q=S[v],tag=out?"a":l||q?"button":"div",a=out?`href="${l}" target="_blank" rel="noopener"`:l?(l.endsWith(".mp4")?`data-mp4="${l}"`:`data-yt="${l}"`):q?`data-mp4="video/${v}.mp4" data-loop`:"";
- return `<${tag} class="t ${s}" ${a}${q?` data-s="${v}"`:""}><span class="f"><video data-src="video/${v}.mp4" poster="video/${v}.jpg" muted loop playsinline preload="none"></video>${l?'<span class="go"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg></span>':""}${q?'<span class="sb">Read the story</span>':""}</span><span class="c">${Y(t,r)}</span></${tag}>`}).join("");
+$("grid").innerHTML=W.map(([v,s,t,r,l,w])=>{const out=l&&l.startsWith("http"),q=S[v],tag=out?"a":l||q?"button":"div",a=out?`href="${l}" target="_blank" rel="noopener"`:l?(l.endsWith(".mp4")?`data-mp4="${l}"`:`data-yt="${l}"`):q?`data-mp4="video/${v}.mp4" data-loop`:"";
+ return `<${tag} class="t ${s}" ${a}${q?` data-s="${v}"`:""}><span class="f"><video data-src="video/${v}.mp4" poster="video/${v}.jpg" muted loop playsinline preload="none"></video>${l?'<span class="go"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg></span>':""}${q?'<span class="sb">Read the story</span>':""}</span><span class="c">${Y(t,r,w)}</span></${tag}>`}).join("");
 const L=(u,t,y)=>u.includes("//")?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:u.includes("/")?`<a href="${u}" data-mp4="${u}">${t}</a>`:`<a href="https://www.youtube.com/watch?v=${u}" data-yt="${u}">${t}</a>`;
 // Work item: [title, role, link | [[label, link]] | [[title, role, link], ...] for an event with several jobs]
 const li=([t,r,l])=>{const ev=Array.isArray(l)&&l[0].length>2;
