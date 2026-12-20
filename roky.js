@@ -248,7 +248,7 @@ const R=[[2026,[["Thoren Stories","Own project made with generative AI","LLE2V4i
 ["Nightwork: Globální oteplování","Music video. Editing, post-production","https://www.youtube.com/watch?v=3RVyPkc0eE8"],
 ["Ondřej Hutník","Highlight video. Editing, effects","HlvZWCcmbCk"],
 ["Michal Hamršmíd","Highlight video. Editing, effects","B-pzXUD7NXQ"],
-["Marek Švitek","Highlight video. Editing, effects","KtGkYvaZ9cM"],
+["Marek Svitek","Highlight video. Editing, effects","KtGkYvaZ9cM"],
 ["Andre Reinders","Highlight video. Editing, effects","KTJiPUDTw4k"]]],[2007,[["Marpo: Nech to běžet","Music video. Director, camera, editing, post-production","sZowh7-0KoQ"],
 ["Hard Target: Old Dayz","Music video. Director, editing, post-production","QVGYh7s3itc"],
 ["Nightwork: Vánoční čas","Music video. Editing, post-production","aYjdBt1PQpY"],
