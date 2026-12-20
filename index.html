@@ -48,11 +48,12 @@ h1{font-size:clamp(38px,8.4vw,160px)}
 .f{position:relative;display:block;overflow:hidden;aspect-ratio:1200/502;background:#1b1b1d;border-radius:6px}
 .t.l .f,.t.l+.t.s .f,.t.s.h .f{aspect-ratio:auto;height:clamp(200px,27.4vw,520px)}
 .f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-button.t:hover video{transform:scale(1.035)}
+button.t:hover video,.tb:hover video{transform:scale(1.035)}
 .go{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--fg);display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.25s}
 .go svg{width:14px;height:16px;fill:#0e0e0f;margin-left:3px}
 .t .c .my{display:block;flex-basis:100%;margin-top:3px;color:var(--fg)}.my em{font-style:normal;font-weight:700;margin-right:.35em}
-.t:hover .go,.t:focus-visible .go{opacity:1;transform:none}
+.t:hover .go,.t:focus-visible .go,.tb:focus-visible .go{opacity:1;transform:none}
+.tb{display:block;width:100%}.ex{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:5px}.ex a{padding:6px 0;font-size:16px;line-height:1.5;text-underline-offset:.2em;text-decoration-thickness:1px}.ex a:hover{color:var(--red)}
 .sb{position:absolute;left:14px;bottom:14px;background:rgba(14,14,15,.82);font-weight:600;font-size:15px;line-height:1;padding:9px 13px;border-radius:99px}
 .c{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin-top:13px}
 .c b{font-weight:700;font-stretch:108%;font-size:clamp(18px,1.5vw,23px);letter-spacing:-.01em;line-height:1.25}
@@ -230,11 +231,13 @@ const S={
 jsem:"My first big project. I made it in 2004 for Marpo, and it was the first music video I ever did.",
 pisa:"A fight from a High Kick Company film we never finished. I am one of the two guys in it.",
 ohen:"The fire at the end is not generated. I composited it by hand in DaVinci Fusion."};
+// Extra links under a tile: key = first value in W, [label, YouTube id | local mp4 | link]
+const X={cyril:[["VFX breakdown: my shots","video/cyril_vfx.mp4"],["Full breakdown on Vimeo","https://vimeo.com/68633988"]]};
 const Y=(t,r,w)=>{const m=r.match(/^((?:Since )?\d{4})\. (.*)/);return `${m?`<i>${m[1]}</i>`:""}<b>${esc(t)}</b><span>${esc(m?m[2]:r)}</span>${w?`<span class="my"><em>My role</em> ${esc(w)}</span>`:""}`};
 const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,"&amp;");
-$("grid").innerHTML=W.map(([v,s,t,r,l,w])=>{const out=l&&l.startsWith("http"),q=S[v],tag=out?"a":l||q?"button":"div",a=out?`href="${l}" target="_blank" rel="noopener"`:l?(l.endsWith(".mp4")?`data-mp4="${l}"`:`data-yt="${l}"`):q?`data-mp4="video/${v}.mp4" data-loop`:"";
- return `<${tag} class="t ${s}" ${a}${q?` data-s="${v}"`:""}><span class="f"><video data-src="video/${v}.mp4" poster="video/${v}.jpg" muted loop playsinline preload="none"></video>${l?'<span class="go"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg></span>':""}${q?'<span class="sb">Read the story</span>':""}</span><span class="c">${Y(t,r,w)}</span></${tag}>`}).join("");
 const L=(u,t,y)=>u.includes("//")?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:u.includes("/")?`<a href="${u}" data-mp4="${u}">${t}</a>`:`<a href="https://www.youtube.com/watch?v=${u}" data-yt="${u}">${t}</a>`;
+$("grid").innerHTML=W.map(([v,s,t,r,l,w])=>{const out=l&&l.startsWith("http"),q=S[v],tag=out?"a":l||q?"button":"div",a=out?`href="${l}" target="_blank" rel="noopener"`:l?(l.endsWith(".mp4")?`data-mp4="${l}"`:`data-yt="${l}"`):q?`data-mp4="video/${v}.mp4" data-loop`:"";
+ const ex=X[v];return `${ex?`<div class="t ${s}">`:""}<${tag} class="${ex?"tb":`t ${s}`}" ${a}${q?` data-s="${v}"`:""}><span class="f"><video data-src="video/${v}.mp4" poster="video/${v}.jpg" muted loop playsinline preload="none"></video>${l?'<span class="go"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg></span>':""}${q?'<span class="sb">Read the story</span>':""}</span><span class="c">${Y(t,r,w)}</span></${tag}>${ex?`<span class="ex">${ex.map(([n,u])=>L(u,esc(n))).join("")}</span></div>`:""}`}).join("");
 // Work item: [title, role, link | [[label, link]] | [[title, role, link], ...] for an event with several jobs]
 const li=([t,r,l])=>{const ev=Array.isArray(l)&&l[0].length>2;
  return `<li${ev?' class="ev"':""}><b>${typeof l=="string"?L(l,esc(t)):esc(t)}</b><span>${esc(r)}</span>${ev?`<ul class="yr pw">${l.map(li).join("")}</ul>`:Array.isArray(l)?`<span class="ep">${l.map(([n,u])=>L(u,esc(n))).join("")}</span>`:""}</li>`};
