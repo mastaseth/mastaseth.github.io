@@ -122,7 +122,7 @@ dialog .x:hover{color:var(--red)}
 <body>
 <header class="reel" id="reel">
  <nav class="nav" aria-label="Page"><a href="#work">Work</a><a href="#years">Years</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
- <video id="rv" src="video/pozadi23.mp4" poster="video/pozadi23.jpg" muted autoplay loop playsinline></video>
+ <video id="rv" src="video/pozadi24.mp4" poster="video/pozadi24.jpg" muted autoplay loop playsinline></video>
  <div class="over">
   <div><h1>Lukáš “Masta”<br>Jirkovský</h1><p>Video editor and filmmaker, Prague</p></div>
   <button class="play" id="play"><svg viewBox="0 0 16 18"><path d="M0 0l16 9L0 18z"/></svg>Play showreel with sound</button>
@@ -243,8 +243,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isInt
 document.querySelectorAll("#grid video").forEach(v=>io.observe(v));
 const rv=$("rv"),reel=$("reel"),d=$("d"),box=$("box");
 if(still)rv.pause();
-function quiet(){if(!reel.classList.contains("on"))return;reel.classList.remove("on");rv.controls=false;rv.muted=true;rv.loop=true;rv.src="video/pozadi23.mp4"}
-$("play").onclick=()=>{reel.classList.add("on");rv.src="video/showreel_v23.mp4";rv.loop=false;rv.muted=false;rv.controls=true;rv.play()};
+function quiet(){if(!reel.classList.contains("on"))return;reel.classList.remove("on");rv.controls=false;rv.muted=true;rv.loop=true;rv.src="video/pozadi24.mp4"}
+$("play").onclick=()=>{reel.classList.add("on");rv.src="video/showreel_v24.mp4";rv.loop=false;rv.muted=false;rv.controls=true;rv.play()};
 rv.onended=()=>{quiet();rv.play()};
 new IntersectionObserver(([e])=>{if(!e.isIntersecting)rv.pause();else if(!still)rv.play().catch(()=>{})},{threshold:.1}).observe(reel);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-yt],[data-mp4],[data-img]");if(!t)return;e.preventDefault();quiet();rv.pause();
